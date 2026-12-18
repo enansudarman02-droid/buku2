@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Book Plagiarisme | Enan Sudarman</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f4f7fb;
+      color: #263449;
+      scroll-behavior: smooth;
+    }
+
+    .navbar {
+      background: #10243e;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #10243e, #126b78);
+      color: white;
+      padding: 100px 20px;
+      border-radius: 0 0 45px 45px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: #d5e9ed;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(255,255,255,.15);
+      padding: 8px 18px;
+      border-radius: 30px;
+      margin-bottom: 20px;
+      font-size: 13px;
+    }
+
+    .cover-icon {
+      font-size: 120px;
+      text-align: center;
+    }
+
+    .content-card {
+      background: white;
+      padding: 35px;
+      border-radius: 18px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 25px rgba(20, 40, 70, .06);
+      border: 1px solid #e8edf3;
+    }
+
+    .content-card h2 {
+      color: #126b78;
+      font-weight: 700;
+      margin-bottom: 22px;
+      line-height: 1.4;
+    }
+
+    .content-card h4 {
+      color: #10243e;
+      font-weight: 600;
+      margin-top: 25px;
+    }
+
+    .content-card p {
+      line-height: 1.9;
+      text-align: justify;
+      color: #526174;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 90px;
+    }
+
+    .toc {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px rgba(20, 40, 70, .06);
+    }
+
+    .toc a {
+      display: block;
+      color: #526174;
+      text-decoration: none;
+      padding: 10px 0;
+      border-bottom: 1px solid #edf0f4;
+      font-size: 14px;
+    }
+
+    .toc a:hover {
+      color: #0d8791;
+      padding-left: 5px;
+    }
+
+    .page-number {
+      color: #0d8791;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .quote-box {
+      background: #eaf6f6;
+      border-left: 5px solid #0d8791;
+      padding: 25px;
+      border-radius: 10px;
+      font-style: italic;
+      color: #244b56;
+      line-height: 1.8;
+    }
+
+    .footer {
+      background: #10243e;
+      color: white;
+      padding: 35px 15px;
+      margin-top: 60px;
+    }
+
+    .btn-custom {
+      background: #0d8791;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 25px;
+    }
+
+    .btn-custom:hover {
+      background: #09636b;
+      color: white;
+    }
+
+    @media print {
+      .navbar, .sidebar, .no-print, .footer {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+      }
+
+      .hero {
+        border-radius: 0;
+        padding: 50px 20px;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .content-card {
+        box-shadow: none;
+        border: none;
+        page-break-inside: avoid;
+      }
+
+      .col-lg-9 {
+        width: 100%;
+      }
+
+      a {
+        color: inherit !important;
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top no-print">
+  <div class="container">
+    <a class="navbar-brand" href="#">E-BOOK DIGITAL</a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#beranda">Beranda</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#daftarisi">Daftar Isi</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#bab1">Materi</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#referensi">Referensi</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- COVER -->
+<header class="hero" id="beranda">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-8">
+        <span class="hero-label">E-BOOK LITERASI DIGITAL</span>
+
+        <h1>PLAGIARISME</h1>
+
+        <h4 class="fw-normal mt-3">
+          Pengertian, Jenis, Dampak, dan Cara Menghindarinya di Era Digital
+        </h4>
+
+        <p class="mt-4">
+          Memahami pentingnya kejujuran akademik, menghargai
+          karya orang lain, dan membangun budaya literasi yang bertanggung jawab.
+        </p>
+
+        <p class="mt-4 fw-semibold">
+          PENULIS: ENAN SUDARMAN
+        </p>
+
+        <a href="#daftarisi" class="btn btn-custom mt-3">
+          Baca E-Book
+        </a>
+
+        <button onclick="window.print()"
+          class="btn btn-outline-light rounded-pill mt-3 ms-2 no-print">
+          Cetak / Simpan PDF
+        </button>
+      </div>
+
+      <div class="col-lg-4 cover-icon mt-5 mt-lg-0">
+        📚
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- KONTEN -->
+<div class="container my-5">
+  <div class="row">
+
+    <!-- DAFTAR ISI -->
+    <aside class="col-lg-3 mb-4" id="daftarisi">
+      <div class="sidebar">
+        <div class="toc">
+          <h5 class="fw-bold mb-3">DAFTAR ISI</h5>
+
+          <a href="#bab1">01. Pengertian Plagiarisme</a>
+          <a href="#bab2">02. Jenis dan Penyebab</a>
+          <a href="#bab3">03. Dampak Plagiarisme</a>
+          <a href="#bab4">04. Cara Menghindari</a>
+          <a href="#bab5">05. Plagiarisme di Era Digital</a>
+          <a href="#referensi">Daftar Pustaka</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ISI E-BOOK -->
+    <main class="col-lg-9">
+
+      <!-- HALAMAN 1 -->
+      <section class="content-card" id="bab1">
+        <div class="page-number">HALAMAN 01</div>
+
+        <h2>PENGERTIAN DAN PENTINGNYA MEMAHAMI PLAGIARISME</h2>
+
+        <p>
+          Plagiarisme merupakan tindakan mengambil, menggunakan,
+          atau menyalin karya, gagasan, tulisan, maupun hasil pemikiran
+          orang lain tanpa memberikan pengakuan terhadap sumber aslinya
+          secara benar. Plagiarisme dapat terjadi dalam berbagai bidang,
+          terutama pendidikan, penelitian, jurnalistik, dan dunia digital.
+        </p>
+
+        <p>
+          Di lingkungan pendidikan, plagiarisme sering ditemukan dalam
+          pembuatan tugas sekolah, makalah, artikel, jurnal, maupun karya
+          ilmiah. Contohnya adalah mahasiswa yang mengambil tulisan dari
+          internet kemudian memasukkannya ke dalam tugas tanpa
+          mencantumkan sumber referensi. Tindakan tersebut merupakan
+          bentuk ketidakjujuran akademik.
+        </p>
+
+        <p>
+          Perkembangan teknologi internet membuat masyarakat semakin
+          mudah mendapatkan informasi. Berbagai artikel, jurnal, buku
+          elektronik, gambar, dan video dapat ditemukan hanya dengan
+          menggunakan perangkat komputer atau telepon pintar. Namun,
+          kemudahan tersebut juga dapat meningkatkan kemungkinan
+          terjadinya plagiarisme apabila informasi digunakan tanpa
+          memperhatikan etika.
+        </p>
+
+        <p>
+          Memahami plagiarisme sangat penting karena setiap karya
+          memiliki nilai dan hak intelektual yang harus dihargai.
+          Seseorang yang membuat tulisan, penelitian, gambar, atau
+          karya lainnya telah mengeluarkan waktu, tenaga, dan pemikiran
+          untuk menghasilkan karya tersebut.
+        </p>
+
+        <p>
+          Oleh karena itu, setiap orang perlu memahami bahwa menggunakan
+          informasi dari orang lain bukanlah suatu kesalahan selama
+          dilakukan dengan cara yang benar, seperti mencantumkan sumber,
+          memberikan kutipan, dan mengikuti aturan penggunaan karya.
+        </p>
+
+        <p>
+          Dalam dunia pendidikan, kejujuran merupakan salah satu dasar
+          penting untuk menghasilkan sumber daya manusia yang berkualitas.
+          Mahasiswa tidak hanya dituntut untuk menyelesaikan tugas,
+          tetapi juga harus mampu mengembangkan pemikiran sendiri
+          berdasarkan informasi yang diperoleh.
+        </p>
+      </section>
+
+      <!-- HALAMAN 2 -->
+      <section class="content-card" id="bab2">
+        <div class="page-number">HALAMAN 02</div>
+
+        <h2>JENIS-JENIS DAN PENYEBAB PLAGIARISME</h2>
+
+        <p>
+          Plagiarisme memiliki beberapa jenis yang perlu diketahui
+          agar seseorang dapat menghindarinya.
+        </p>
+
+        <h4>1. Plagiarisme Langsung</h4>
+        <p>
+          Plagiarisme langsung terjadi ketika seseorang menyalin tulisan
+          orang lain secara keseluruhan atau sebagian tanpa memberikan
+          sumber. Contohnya adalah mengambil beberapa paragraf dari
+          sebuah artikel internet dan mengakuinya sebagai tulisan sendiri.
+        </p>
+
+        <h4>2. Plagiarisme Tidak Langsung</h4>
+        <p>
+          Plagiarisme tidak langsung terjadi ketika seseorang mengubah
+          beberapa kata atau susunan kalimat dari tulisan asli tanpa
+          mencantumkan sumbernya. Meskipun kalimat sudah diubah,
+          gagasan yang digunakan tetap berasal dari orang lain sehingga
+          sumbernya harus dicantumkan.
+        </p>
+
+        <h4>3. Plagiarisme Ide</h4>
+        <p>
+          Plagiarisme ide merupakan tindakan mengambil gagasan, konsep,
+          atau pemikiran seseorang tanpa memberikan pengakuan kepada
+          pemilik gagasan tersebut.
+        </p>
+
+        <h4>4. Plagiarisme Diri Sendiri</h4>
+        <p>
+          Plagiarisme diri sendiri atau <i>self-plagiarism</i> adalah
+          penggunaan kembali karya yang pernah dibuat atau dipublikasikan
+          tanpa pengungkapan yang sesuai dengan aturan akademik
+          atau publikasi.
+        </p>
+
+        <h4>5. Plagiarisme Digital</h4>
+        <p>
+          Plagiarisme digital terjadi ketika seseorang mengambil konten
+          digital seperti gambar, video, artikel, desain grafis, atau
+          materi dari internet tanpa memberikan atribusi yang semestinya.
+        </p>
+
+        <h4>Faktor Penyebab Plagiarisme</h4>
+        <ul class="lh-lg">
+          <li>Kurangnya pemahaman mengenai cara mengutip dan menulis referensi.</li>
+          <li>Keinginan menyelesaikan tugas dengan cepat.</li>
+          <li>Kurangnya kemampuan dalam menyusun tulisan sendiri.</li>
+          <li>Kemudahan menyalin informasi dari internet.</li>
+          <li>Kurangnya kesadaran mengenai etika akademik.</li>
+          <li>Penyalahgunaan teknologi dan kecerdasan buatan.</li>
+        </ul>
+
+        <p>
+          Dengan memahami jenis dan penyebab plagiarisme, seseorang
+          dapat lebih berhati-hati ketika menggunakan informasi
+          dari berbagai sumber.
+        </p>
+      </section>
+
+      <!-- HALAMAN 3 -->
+      <section class="content-card" id="bab3">
+        <div class="page-number">HALAMAN 03</div>
+
+        <h2>DAMPAK PLAGIARISME TERHADAP PENDIDIKAN DAN MASYARAKAT</h2>
+
+        <p>
+          Plagiarisme memberikan dampak negatif bagi individu, lembaga
+          pendidikan, dan masyarakat. Salah satu dampak utamanya adalah
+          menurunnya kejujuran dan kualitas suatu karya.
+        </p>
+
+        <p>
+          Dalam lingkungan pendidikan, plagiarisme dapat menghambat
+          perkembangan kemampuan berpikir kritis dan kreativitas
+          mahasiswa. Mahasiswa yang terbiasa menyalin karya orang lain
+          akan lebih sulit mengembangkan kemampuan menulis, menganalisis,
+          dan menyampaikan pendapat sendiri.
+        </p>
+
+        <p>
+          Selain itu, plagiarisme juga dapat menyebabkan hasil penilaian
+          pendidikan menjadi tidak objektif. Nilai yang diperoleh tidak
+          sepenuhnya mencerminkan kemampuan dan pemahaman mahasiswa
+          yang sebenarnya.
+        </p>
+
+        <p>
+          Bagi penulis asli, plagiarisme merupakan tindakan yang
+          merugikan karena karya dan pemikirannya digunakan tanpa
+          pengakuan yang semestinya. Hal tersebut juga dapat merusak
+          reputasi dan kepercayaan terhadap dunia pendidikan
+          maupun penelitian.
+        </p>
+
+        <h4>Beberapa Dampak Plagiarisme</h4>
+
+        <h4>1. Menurunkan Kredibilitas</h4>
+        <p>
+          Seseorang yang terbukti melakukan plagiarisme dapat kehilangan
+          kepercayaan dari dosen, lembaga pendidikan, rekan kerja,
+          maupun masyarakat.
+        </p>
+
+        <h4>2. Menghambat Kreativitas</h4>
+        <p>
+          Kebiasaan menyalin karya orang lain dapat mengurangi kemampuan
+          seseorang dalam menghasilkan ide dan pemikiran baru.
+        </p>
+
+        <h4>3. Merugikan Pemilik Karya</h4>
+        <p>
+          Karya yang digunakan tanpa atribusi dapat merugikan pencipta
+          aslinya, baik secara moral maupun ekonomi.
+        </p>
+
+        <h4>4. Menurunkan Kualitas Pendidikan</h4>
+        <p>
+          Plagiarisme dapat mengurangi kualitas pembelajaran karena
+          peserta didik tidak benar-benar memahami materi yang dikerjakan.
+        </p>
+
+        <h4>5. Menimbulkan Permasalahan Hukum</h4>
+        <p>
+          Penggunaan karya orang lain tanpa hak juga dapat berkaitan
+          dengan pelanggaran hak cipta apabila memenuhi unsur pelanggaran
+          berdasarkan ketentuan hukum yang berlaku.
+        </p>
+
+        <p>
+          Oleh karena itu, plagiarisme harus dicegah melalui pendidikan
+          karakter, peningkatan literasi digital, serta pembiasaan
+          menghargai karya dan pemikiran orang lain.
+        </p>
+      </section>
+
+      <!-- HALAMAN 4 -->
+      <section class="content-card" id="bab4">
+        <div class="page-number">HALAMAN 04</div>
+
+        <h2>CARA MENGHINDARI PLAGIARISME</h2>
+
+        <p>
+          Menghindari plagiarisme merupakan tanggung jawab setiap orang
+          yang menghasilkan karya tulis maupun karya digital. Ada
+          beberapa cara yang dapat dilakukan untuk menjaga keaslian
+          sebuah karya.
+        </p>
+
+        <h4>1. Mencantumkan Sumber Referensi</h4>
+        <p>
+          Setiap menggunakan informasi, pendapat, teori, atau data
+          dari orang lain, penulis harus mencantumkan sumbernya.
+          Referensi dapat berasal dari buku, jurnal ilmiah, artikel,
+          dan sumber terpercaya lainnya.
+        </p>
+
+        <h4>2. Menggunakan Teknik Parafrasa</h4>
+        <p>
+          Parafrasa merupakan kegiatan menyampaikan kembali informasi
+          dari sumber tertentu menggunakan kalimat sendiri tanpa
+          mengubah makna aslinya. Meskipun sudah menggunakan kalimat
+          sendiri, sumber informasi tetap harus dicantumkan.
+        </p>
+
+        <h4>3. Menggunakan Kutipan dengan Benar</h4>
+        <p>
+          Jika menggunakan kalimat asli dari seorang penulis,
+          gunakan tanda kutip dan cantumkan sumber sesuai aturan
+          penulisan yang digunakan.
+        </p>
+
+        <h4>4. Membuat Daftar Pustaka</h4>
+        <p>
+          Daftar pustaka berisi informasi mengenai sumber yang
+          digunakan dalam pembuatan karya tulis. Penulisan daftar
+          pustaka membantu pembaca menemukan kembali sumber informasi
+          yang dijadikan rujukan.
+        </p>
+
+        <h4>5. Mengembangkan Pemikiran Sendiri</h4>
+        <p>
+          Penulis sebaiknya tidak hanya mengumpulkan informasi,
+          tetapi juga memahami, menganalisis, dan mengembangkan
+          gagasan berdasarkan hasil pemikirannya sendiri.
+        </p>
+
+        <h4>6. Memeriksa Kemiripan Tulisan</h4>
+        <p>
+          Penulis dapat menggunakan perangkat pemeriksa kemiripan
+          tulisan untuk membantu menemukan bagian yang terlalu mirip
+          dengan sumber lain. Namun, hasil pemeriksaan bukan satu-satunya
+          ukuran plagiarisme karena kemiripan teks perlu diperiksa
+          berdasarkan konteks dan sumbernya.
+        </p>
+
+        <p>
+          Dengan menerapkan langkah-langkah tersebut, seseorang dapat
+          menghasilkan karya yang lebih berkualitas, orisinal,
+          dan bertanggung jawab.
+        </p>
+      </section>
+
+      <!-- HALAMAN 5 -->
+      <section class="content-card" id="bab5">
+        <div class="page-number">HALAMAN 05</div>
+
+        <h2>PLAGIARISME DI ERA DIGITAL DAN KESIMPULAN</h2>
+
+        <p>
+          Perkembangan teknologi digital dan kecerdasan buatan atau
+          Artificial Intelligence (AI) telah memberikan perubahan
+          besar dalam proses pembuatan karya tulis. Saat ini,
+          seseorang dapat menggunakan AI untuk mencari ide,
+          membuat kerangka tulisan, memperbaiki tata bahasa,
+          dan memahami suatu materi.
+        </p>
+
+        <p>
+          Namun, penggunaan teknologi tersebut harus dilakukan secara
+          bijak. AI seharusnya menjadi alat bantu untuk meningkatkan
+          kemampuan manusia, bukan digunakan untuk menggantikan
+          tanggung jawab dan kejujuran penulis.
+        </p>
+
+        <p>
+          Penggunaan AI tidak otomatis termasuk plagiarisme. Akan tetapi,
+          penggunaannya dapat menimbulkan masalah integritas akademik
+          apabila seseorang mengaku sebagai pencipta karya yang bukan
+          hasil pekerjaannya, menggunakan materi pihak lain tanpa
+          atribusi, atau melanggar ketentuan penggunaan AI yang berlaku
+          di lembaga pendidikan.
+        </p>
+
+        <h4>Cara Menggunakan AI secara Bertanggung Jawab</h4>
+
+        <ul class="lh-lg">
+          <li>Menggunakan AI sebagai alat bantu belajar dan mencari ide.</li>
+          <li>Memeriksa kembali kebenaran informasi yang dihasilkan.</li>
+          <li>Memastikan sumber referensi benar-benar ada dan dapat dipercaya.</li>
+          <li>Mengembangkan hasil tulisan berdasarkan pemahaman sendiri.</li>
+          <li>Mengikuti aturan kampus atau lembaga pendidikan mengenai penggunaan AI.</li>
+          <li>Memberikan pengungkapan penggunaan AI apabila diwajibkan.</li>
+        </ul>
+
+        <h4 class="mt-4">Kesimpulan</h4>
+
+        <p>
+          Plagiarisme merupakan tindakan menggunakan karya, gagasan,
+          atau pemikiran orang lain tanpa memberikan pengakuan sumber
+          yang semestinya. Tindakan ini dapat terjadi dalam berbagai
+          bentuk, mulai dari menyalin tulisan secara langsung hingga
+          menggunakan karya digital tanpa atribusi.
+        </p>
+
+        <p>
+          Plagiarisme dapat memberikan dampak negatif, seperti
+          menurunkan kualitas pendidikan, menghambat kreativitas,
+          merugikan pencipta karya, dan merusak reputasi seseorang.
+        </p>
+
+        <p>
+          Untuk menghindarinya, setiap individu perlu membiasakan diri
+          mencantumkan sumber referensi, menggunakan teknik parafrasa
+          dengan benar, membuat daftar pustaka, serta mengembangkan
+          pemikiran sendiri.
+        </p>
+
+        <p>
+          Di era digital, penggunaan internet dan kecerdasan buatan
+          juga harus disertai dengan tanggung jawab dan etika.
+          Dengan demikian, masyarakat dapat membangun budaya literasi
+          yang jujur, kreatif, dan menghargai hak kekayaan intelektual.
+        </p>
+
+        <h4>Pesan Penutup</h4>
+
+        <div class="quote-box">
+          "Jangan hanya menjadi pengguna informasi, tetapi jadilah
+          pencipta pengetahuan yang menghargai karya orang lain.
+          Kejujuran adalah dasar dari karya yang berkualitas."
+        </div>
+      </section>
+
+      <!-- DAFTAR PUSTAKA -->
+      <section class="content-card" id="referensi">
+        <div class="page-number">REFERENSI</div>
+
+        <h2>DAFTAR PUSTAKA</h2>
+
+        <p>
+          Republik Indonesia. (2010). Peraturan Menteri Pendidikan
+          Nasional Nomor 17 Tahun 2010 tentang Pencegahan dan
+          Penanggulangan Plagiat di Perguruan Tinggi.
+        </p>
+
+        <p>
+          Republik Indonesia. (2014). Undang-Undang Nomor 28 Tahun
+          2014 tentang Hak Cipta.
+        </p>
+
+        <p>
+          Badan Pengembangan dan Pembinaan Bahasa.
+          Kamus Besar Bahasa Indonesia (KBBI).
+          <a href="https://kbbi.kemdikbud.go.id/" target="_blank">
+            https://kbbi.kemdikbud.go.id/
+          </a>
+        </p>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer text-center">
+  <div class="container">
+    <h5 class="fw-bold">E-BOOK PLAGIARISME</h5>
+
+    <p class="mb-1">
+      Pengertian, Jenis, Dampak, dan Cara Menghindarinya di Era Digital
+    </p>
+
+    <p class="small text-white-50">
+      Ditulis oleh Enan Sudarman
+    </p>
+
+    <hr class="border-light opacity-25">
+
+    <p class="small mb-0">
+      © 2026 Enan Sudarman. E-Book Literasi Digital.
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
